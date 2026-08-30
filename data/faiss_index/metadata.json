@@ -1,0 +1,58 @@
+[
+    {
+        "text": "# Python Best Practices",
+        "metadata": {
+            "source": "python_best_practices.md",
+            "category": "best_practice"
+        }
+    },
+    {
+        "text": "## Exception Handling\nAvoid using broad exception clauses like `except Exception:` or a bare `except:`. This practice swallows all errors, including system exits and simple typos, making the application extremely difficult to debug. Always catch specific exceptions (e.g., `ValueError`, `KeyError`) that you explicitly know how to handle.",
+        "metadata": {
+            "source": "python_best_practices.md",
+            "category": "best_practice"
+        }
+    },
+    {
+        "text": "## Variable Naming\nUse descriptive, snake_case variable names in Python. Avoid single-letter variables like `x`, `y`, or `temp` unless used as standard iterators in short loops. Descriptive names improve code readability and maintainability for the rest of the team.",
+        "metadata": {
+            "source": "python_best_practices.md",
+            "category": "best_practice"
+        }
+    },
+    {
+        "text": "## Function Size\nKeep functions small and focused on a single responsibility (Single Responsibility Principle). If a function is longer than 30-40 lines or requires deep nesting (e.g., more than 3 levels of `if/else` or loops), it should be refactored into smaller, modular helper functions.",
+        "metadata": {
+            "source": "python_best_practices.md",
+            "category": "best_practice"
+        }
+    },
+    {
+        "text": "# Secure Coding Guidelines",
+        "metadata": {
+            "source": "security_rules.md",
+            "category": "security"
+        }
+    },
+    {
+        "text": "## Hardcoded Secrets\nNever hardcode sensitive information such as passwords, API keys, or tokens directly into the source code. These should be loaded from secure environment variables or a dedicated secrets manager. Hardcoded secrets are easily exposed through version control systems (like Git) and can lead to immediate system compromise.",
+        "metadata": {
+            "source": "security_rules.md",
+            "category": "security"
+        }
+    },
+    {
+        "text": "## Arbitrary Code Execution\nAvoid using dangerous functions that evaluate or execute arbitrary strings as code, such as `eval()`, `exec()`, or `os.system()` with untrusted input. These functions can allow an attacker to run malicious commands on the host server. Use safer parsing alternatives like `ast.literal_eval()` when you need to parse data structures from strings.",
+        "metadata": {
+            "source": "security_rules.md",
+            "category": "security"
+        }
+    },
+    {
+        "text": "## SQL Injection\nDo not use string formatting or concatenation to build SQL queries with user input. This makes the application vulnerable to SQL Injection, where an attacker can manipulate the query. Always use parameterized queries or an Object-Relational Mapper (ORM) to handle database interactions safely.",
+        "metadata": {
+            "source": "security_rules.md",
+            "category": "security"
+        }
+    }
+]

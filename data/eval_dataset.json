@@ -1,0 +1,26 @@
+[
+  {
+    "id": "py_hardcoded_secret",
+    "code": "api_key = 'sk-12345'",
+    "language": "python",
+    "expected_categories": ["Security"]
+  },
+  {
+    "id": "js_eval",
+    "code": "function run(input) { eval(input); }",
+    "language": "javascript",
+    "expected_categories": ["Security"]
+  },
+  {
+    "id": "py_clean",
+    "code": "def add(a, b):\n    return a + b",
+    "language": "python",
+    "expected_categories": []
+  },
+  {
+    "id": "py_broad_except_and_div_zero",
+    "code": "try:\n    res = 10 / 0\nexcept Exception:\n    pass",
+    "language": "python",
+    "expected_categories": ["Code Smell", "Bug"]
+  }
+]
